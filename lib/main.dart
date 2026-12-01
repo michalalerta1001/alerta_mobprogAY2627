@@ -1,7 +1,8 @@
+import 'package:alerta/screens/notification_screen.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
-import 'package:dolosa_mobprog/screens/home_screen.dart';
-import 'package:dolosa_mobprog/screens/newsfeed_screen.dart';
+import 'package:alerta/screens/home_screen.dart';
+import 'package:alerta/screens/newsfeed_screen.dart';
 
 void main() {
   runApp(const MainApp());
@@ -22,8 +23,9 @@ class MainApp extends StatelessWidget {
           title: "Facebook Replication",
           initialRoute: "/home",
           routes: {
-            "/newsfeed": (context) => const NewsfeedScreen(),
             "/home": (context) => const HomeScreen(),
+            "/newsfeed": (context) => const NewsfeedScreen(),
+            "/notifications": (context) => const NotificationScreen(),
           },
         );
       },

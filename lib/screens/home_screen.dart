@@ -1,8 +1,10 @@
+import 'package:alerta/screens/notification_screen.dart';
+import 'package:alerta/screens/profile_screen.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
-import 'package:dolosa_mobprog/constants.dart';
-import 'package:dolosa_mobprog/screens/newsfeed_screen.dart';
-import 'package:dolosa_mobprog/widgets/custom_text.dart';
+import 'package:alerta/constants.dart';
+import 'package:alerta/screens/newsfeed_screen.dart';
+import 'package:alerta/widgets/custom_text.dart';
 
 class HomeScreen extends StatefulWidget {
   const HomeScreen({super.key});
@@ -22,16 +24,33 @@ class _HomeScreenState extends State<HomeScreen> {
         shadowColor: fbTextColorWhite,
         elevation: 2,
         title: CustomText(
-          text: 'Facebook',
+          text: _selectedIndex == 1
+              ? 'Notifications'
+              : _selectedIndex == 2
+                  ? 'Profile'
+                  : 'Facebook',
           fontSize: ScreenUtil().setSp(25),
           color: fbPrimary,
           fontFamily: 'Klavika',
           fontWeight: FontWeight.w700,
         ),
+        actions: [
+          Padding(
+            padding: EdgeInsets.only(right: ScreenUtil().setWidth(12)),
+            child: CircleAvatar(
+              radius: ScreenUtil().setSp(16),
+              backgroundImage: const AssetImage('assets/images/profile.png'),
+            ),
+          ),
+        ],
       ),
       body: PageView(
         controller: _pageController,
-        children: const <Widget>[NewsfeedScreen()],
+        children: const <Widget>[
+          NewsfeedScreen(),
+          NotificationScreen(),
+          ProfileScreen(),
+        ],
         onPageChanged: (page) {
           setState(() {
             _selectedIndex = page;
@@ -47,6 +66,10 @@ class _HomeScreenState extends State<HomeScreen> {
           BottomNavigationBarItem(
             icon: Icon(Icons.notifications),
             label: 'Notifications',
+          ),
+          BottomNavigationBarItem(
+            icon: Icon(Icons.person),
+            label: 'Profile',
           ),
         ],
         selectedItemColor: fbPrimary,

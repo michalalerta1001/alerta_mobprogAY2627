@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
-import 'package:dolosa_mobprog/constants.dart';
-import 'package:dolosa_mobprog/widgets/custom_text.dart';
+import 'package:alerta/constants.dart';
+import 'package:alerta/widgets/custom_text.dart';
 
 class NewsfeedCard extends StatelessWidget {
   final String userName;
@@ -10,6 +10,7 @@ class NewsfeedCard extends StatelessWidget {
   final int? numOfLikes;
   final bool? hasImage;
   final String? imagePath;
+  final String? avatarPath;
 
   const NewsfeedCard({
     super.key,
@@ -19,13 +20,18 @@ class NewsfeedCard extends StatelessWidget {
     this.numOfLikes,
     this.hasImage,
     this.imagePath,
+    this.avatarPath,
   });
 
   Widget _buildAvatar(double radius) {
     return CircleAvatar(
       radius: radius,
       backgroundColor: fbLightPrimary,
-      child: Icon(Icons.person, color: Colors.white, size: radius * 1.2),
+      backgroundImage:
+          avatarPath == null ? null : AssetImage(avatarPath!),
+      child: avatarPath == null
+          ? Icon(Icons.person, color: Colors.white, size: radius * 1.2)
+          : null,
     );
   }
 
@@ -144,7 +150,11 @@ class NewsfeedCard extends StatelessWidget {
             ),
             Row(
               children: [
-                _buildAvatar(ScreenUtil().setSp(12)),
+                CircleAvatar(
+                  radius: ScreenUtil().setSp(12),
+                  backgroundImage:
+                      const AssetImage('assets/images/profile.png'),
+                ),
                 SizedBox(width: ScreenUtil().setWidth(10)),
                 Expanded(
                   child: Container(

@@ -1,4 +1,4 @@
-# dolosa_mobprog
+# alerta_mobprog
 
 Lab Activity 1A: File Structuring | Design Pattern
 

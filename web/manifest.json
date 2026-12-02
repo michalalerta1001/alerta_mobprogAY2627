@@ -1,6 +1,6 @@
 {
-    "name": "dolosa_mobprog",
-    "short_name": "dolosa_mobprog",
+    "name": "alerta_mobprog",
+    "short_name": "alerta_mobprog",
     "start_url": ".",
     "display": "standalone",
     "background_color": "#0175C2",

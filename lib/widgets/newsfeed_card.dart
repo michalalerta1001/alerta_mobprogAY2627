@@ -2,6 +2,7 @@ import 'package:material_ui/material_ui.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:alerta_mobprog/constants.dart';
 import 'package:alerta_mobprog/widgets/custom_text.dart';
+import 'package:alerta_mobprog/widgets/custom_info.dart';
 
 class NewsfeedCard extends StatelessWidget {
   final String userName;
@@ -22,17 +23,6 @@ class NewsfeedCard extends StatelessWidget {
     this.imagePath,
     this.avatarPath,
   });
-
-  Widget _buildAvatar(double radius) {
-    return CircleAvatar(
-      radius: radius,
-      backgroundColor: fbLightPrimary,
-      backgroundImage: avatarPath == null ? null : AssetImage(avatarPath!),
-      child: avatarPath == null
-          ? Icon(Icons.person, color: Colors.white, size: radius * 1.2)
-          : null,
-    );
-  }
 
   Widget _buildPostImage() {
     if (hasImage == true && imagePath != null) {
@@ -58,9 +48,6 @@ class NewsfeedCard extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final screenUtilSp = ScreenUtil().setSp(10);
-    final screenUtilWidth = ScreenUtil().setWidth(10);
-    final screenUtilFontUserNameSize = ScreenUtil().setSp(15);
-    final screenUtilIconSize = ScreenUtil().setSp(15);
 
     return Card(
       margin: EdgeInsets.all(screenUtilSp),
@@ -72,37 +59,17 @@ class NewsfeedCard extends StatelessWidget {
             Row(
               mainAxisAlignment: MainAxisAlignment.start,
               children: [
-                _buildAvatar(ScreenUtil().setSp(14)),
-                SizedBox(width: screenUtilWidth),
-                Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    CustomText(
-                      text: userName,
-                      fontSize: screenUtilFontUserNameSize,
-                      color: Colors.black,
-                      fontWeight: FontWeight.bold,
-                    ),
-                    Row(
-                      mainAxisAlignment: MainAxisAlignment.start,
-                      crossAxisAlignment: CrossAxisAlignment.center,
-                      children: [
-                        CustomText(
-                          text: date,
-                          fontSize: ScreenUtil().setSp(12),
-                          color: Colors.grey,
-                        ),
-                        SizedBox(width: ScreenUtil().setWidth(3)),
-                        Icon(
-                          Icons.public,
-                          color: Colors.grey,
-                          size: screenUtilIconSize,
-                        ),
-                      ],
-                    ),
-                  ],
+                Expanded(
+                  child: CustomInfo(
+                    name: userName,
+                    post: postContent,
+                    description: date,
+                    avatarImage: avatarPath ?? '',
+                    date: date,
+                    numOfLikes: numOfLikes ?? 0,
+                    imageUrl: hasImage == true ? imagePath ?? '' : '',
+                  ),
                 ),
-                const Spacer(),
                 const Icon(Icons.more_horiz),
               ],
             ),
